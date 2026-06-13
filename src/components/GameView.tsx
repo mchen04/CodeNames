@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import type { ClientMessage, ClientView } from "../../shared/types";
 import { UNLIMITED } from "../../shared/types";
-import type { GameEvent } from "../lib/party";
 import { Board } from "./Board";
 import { CluePanel } from "./CluePanel";
 import { Chat } from "./Chat";
@@ -26,7 +25,7 @@ function useCountdown(endsAt: number | null, offset: number): number | null {
   return Math.max(0, Math.round((endsAt - (Date.now() + offset)) / 1000));
 }
 
-export function GameView({ view, send, event }: { view: ClientView; send: Send; event: GameEvent | null }) {
+export function GameView({ view, send }: { view: ClientView; send: Send }) {
   const { state } = view;
   const me = state.players[view.you.id];
   const turn = state.turn;
@@ -101,7 +100,7 @@ export function GameView({ view, send, event }: { view: ClientView; send: Send; 
       </Modal>
       <HowToPlay open={showHelp} onClose={() => setShowHelp(false)} />
 
-      <AnimatePresence>{state.phase === "ended" && <EndOverlay view={view} send={send} event={event} />}</AnimatePresence>
+      <AnimatePresence>{state.phase === "ended" && <EndOverlay view={view} send={send} />}</AnimatePresence>
     </div>
   );
 }
@@ -238,21 +237,33 @@ function ActionBar({
             </div>
           ) : (
             <div className="flex h-full items-center truncate rounded-xl px-3 py-2.5 text-sm font-medium" style={{ background: "var(--surface-2)", border: "1px solid var(--line)", color: "var(--muted)" }}>
-              {myClueLive ? (
-                <span>
-                  Your clue <b style={{ color: "var(--ink)" }}>“{clue!.word}” {clue!.count === UNLIMITED ? "∞" : clue!.count}</b> — watching… <b style={{ color: "var(--ink)" }}>{guessesLeft} left</b>
-                </span>
-              ) : me?.role === "spymaster" && me?.team !== state.turn.team
-                ? "Sit tight — the other team is up."
-                : me?.role === "spymaster"
-                ? "Your operatives are guessing your clue."
-                : !me?.team
-                ? "👀 You're spectating."
-                : "Waiting for the spymaster's clue…"}
+              <WaitingHint view={view} myClueLive={!!myClueLive} />
             </div>
           )}
         </div>
       </div>
     </div>
   );
+}
+
+// The contextual "what's happening / what to do" line shown when it's not your
+// move — a flat lookup instead of a deep ternary.
+function WaitingHint({ view, myClueLive }: { view: ClientView; myClueLive: boolean }) {
+  const { state } = view;
+  const me = state.players[view.you.id];
+  const clue = state.currentClue;
+  const guessesLeft = state.guessesRemaining > 90 ? "∞" : state.guessesRemaining;
+
+  if (myClueLive && clue) {
+    return (
+      <span>
+        Your clue <b style={{ color: "var(--ink)" }}>“{clue.word}” {clue.count === UNLIMITED ? "∞" : clue.count}</b> — watching… <b style={{ color: "var(--ink)" }}>{guessesLeft} left</b>
+      </span>
+    );
+  }
+  if (!me?.team) return <>👀 You're spectating.</>;
+  if (me.role === "spymaster") {
+    return <>{me.team !== state.turn.team ? "Sit tight — the other team is up." : "Your operatives are guessing your clue."}</>;
+  }
+  return <>Waiting for the spymaster's clue…</>;
 }

@@ -42,9 +42,11 @@ export default class CipherServer implements Party.Server {
     const saved = await this.room.storage.get<RoomState>("state");
     if (saved) {
       this.state = saved;
-      // Re-arm a pending turn timer after hibernation/redeploy.
-      if (saved.timer?.endsAt && saved.timer.endsAt > Date.now()) {
-        await this.room.storage.setAlarm(saved.timer.endsAt);
+      // Re-arm any pending turn timer after hibernation/redeploy. If the
+      // deadline already passed while we were down, fire almost immediately so
+      // onAlarm resolves the stranded turn instead of leaving the game stuck.
+      if (saved.phase === "playing" && saved.timer?.endsAt) {
+        await this.room.storage.setAlarm(Math.max(Date.now() + 100, saved.timer.endsAt));
       }
     }
   }
@@ -371,7 +373,7 @@ export default class CipherServer implements Party.Server {
   private autoBalance() {
     const state = this.ensureState();
     const teams = state.mode.teams.map((t) => t.id);
-    const players = Object.values(state.players).filter((p) => p.team !== null || true);
+    const players = Object.values(state.players);
     const seated = players.filter((p) => p.team);
     // distribute everyone round-robin, keep existing spymasters
     const counts: Record<string, number> = Object.fromEntries(teams.map((t) => [t, 0]));
@@ -402,11 +404,15 @@ export default class CipherServer implements Party.Server {
     this.ensureSpymasters();
   }
 
+  private teamMembers(teamId: string): Player[] {
+    return Object.values(this.ensureState().players).filter((p) => p.team === teamId);
+  }
+
   // Make sure each populated team has exactly one spymaster.
   private ensureSpymasters() {
     const state = this.ensureState();
     for (const team of state.mode.teams) {
-      const members = Object.values(state.players).filter((p) => p.team === team.id);
+      const members = this.teamMembers(team.id);
       if (members.length === 0) continue;
       const masters = members.filter((p) => p.role === "spymaster");
       if (masters.length === 0) members[0].role = "spymaster";
@@ -418,12 +424,9 @@ export default class CipherServer implements Party.Server {
   private lobbyIssues(): string[] {
     const state = this.ensureState();
     const issues: string[] = [];
-    const teamsWithPlayers = state.mode.teams.filter((t) =>
-      Object.values(state.players).some((p) => p.team === t.id),
-    );
+    const teamsWithPlayers = state.mode.teams.filter((t) => this.teamMembers(t.id).length > 0);
     if (state.mode.win.cooperative) {
-      const team = state.mode.teams[0];
-      const members = Object.values(state.players).filter((p) => p.team === team.id);
+      const members = this.teamMembers(state.mode.teams[0].id);
       if (!members.some((p) => p.role === "spymaster")) issues.push("The team needs a spymaster.");
       if (!members.some((p) => p.role === "operative")) issues.push("The team needs at least one guesser.");
       if (members.length < 2) issues.push("Co-op needs at least 2 players on the team.");
@@ -434,7 +437,7 @@ export default class CipherServer implements Party.Server {
       return issues;
     }
     for (const t of state.mode.teams) {
-      const members = Object.values(state.players).filter((p) => p.team === t.id);
+      const members = this.teamMembers(t.id);
       if (members.length === 0) {
         issues.push(`${t.name} has no players.`);
         continue;
@@ -463,7 +466,6 @@ export default class CipherServer implements Party.Server {
     state.loseReason = null;
     state.endReason = null;
     state.phase = "playing";
-    if (!rematch) state.gameNumber = (state.gameNumber ?? 1);
     this.systemMsg(
       rematch
         ? `New round — ${teamName(state, state.startingTeam)} starts.`
@@ -516,7 +518,7 @@ export default class CipherServer implements Party.Server {
     if (state.turn.role !== "operative") return this.toast(sender, "error", "Wait for a clue first.");
     if (player.team !== state.turn.team) return this.toast(sender, "error", "It's not your team's turn.");
     if (player.role === "spymaster") return this.toast(sender, "error", "Spymasters can't guess.");
-    if (state.guessesRemaining <= 0) return;
+    if (state.guessesRemaining <= 0) return this.toast(sender, "error", "No guesses left — the turn is over.");
 
     const outcome = processGuess(state, index, player.id, player.name);
     if ("error" in outcome) return this.toast(sender, "error", outcome.error);
@@ -672,9 +674,15 @@ export default class CipherServer implements Party.Server {
     };
   }
 
+  /** Serialize + deliver one message. `null` target broadcasts to the room. */
+  private emit(target: Party.Connection | null, msg: ServerMessage) {
+    const data = JSON.stringify(msg);
+    if (target) target.send(data);
+    else this.room.broadcast(data);
+  }
+
   private sendViewTo(conn: Party.Connection, clientId: string) {
-    const view: ServerMessage = { t: "view", view: this.viewFor(clientId) };
-    conn.send(JSON.stringify(view));
+    this.emit(conn, { t: "view", view: this.viewFor(clientId) });
   }
 
   private broadcastViews() {
@@ -685,18 +693,15 @@ export default class CipherServer implements Party.Server {
   }
 
   private broadcastEvent(kind: GameEventKind, payload?: Record<string, unknown>) {
-    const msg: ServerMessage = { t: "event", kind, payload };
-    this.room.broadcast(JSON.stringify(msg));
+    this.emit(null, { t: "event", kind, payload });
   }
 
   private toast(conn: Party.Connection, kind: "info" | "error" | "success", text: string) {
-    const msg: ServerMessage = { t: "toast", kind, text };
-    conn.send(JSON.stringify(msg));
+    this.emit(conn, { t: "toast", kind, text });
   }
 
   private toastAll(kind: "info" | "error" | "success", text: string) {
-    const msg: ServerMessage = { t: "toast", kind, text };
-    this.room.broadcast(JSON.stringify(msg));
+    this.emit(null, { t: "toast", kind, text });
   }
 
   private async persist() {

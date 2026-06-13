@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Toast } from "../lib/party";
@@ -45,10 +45,9 @@ export function Avatar({ emoji, color, size = 30, ring = false, dim = false }: {
         fontSize: size * 0.55,
         background: color ? `${color}22` : "var(--surface-2)",
         border: `1px solid ${color ?? "var(--line)"}55`,
-        // @ts-expect-error css var
-        "--tw-ring-color": color ?? "var(--accent)",
         opacity: dim ? 0.5 : 1,
-      }}
+        ["--tw-ring-color" as string]: color ?? "var(--accent)",
+      } as CSSProperties}
     >
       {emoji}
     </span>

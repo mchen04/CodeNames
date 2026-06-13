@@ -81,7 +81,7 @@ function RoomInner({ code, onLeave }: { code: string; onLeave: () => void }) {
         ) : view.state.phase === "lobby" ? (
           <Lobby view={view} send={send} shareUrl={shareUrl} />
         ) : (
-          <GameView view={view} send={send} event={event} />
+          <GameView view={view} send={send} />
         )}
       </main>
       <Toaster toasts={toasts} onDismiss={dismissToast} />

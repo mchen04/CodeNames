@@ -109,7 +109,7 @@ function TileButton({
   onActivate: () => void;
 }) {
   const known = tile.owner !== "hidden";
-  const look = known ? ownerLook(tile.owner as string, view) : null;
+  const look = known ? ownerLook(tile.owner, view) : null;
   const spymasterPeek = !tile.revealed && known;
 
   let label = `${tile.word}.`;

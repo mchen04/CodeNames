@@ -1,15 +1,13 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import type { ClientMessage, ClientView } from "../../shared/types";
-import type { GameEvent } from "../lib/party";
 import { Icon } from "./ui";
 import { usePrefs } from "../lib/prefs";
 import { readableTextColor } from "../lib/util";
 
 type Send = (m: ClientMessage) => void;
 
-export function EndOverlay({ view, send, event }: { view: ClientView; send: Send; event: GameEvent | null }) {
-  void event;
+export function EndOverlay({ view, send }: { view: ClientView; send: Send }) {
   const { state } = view;
   const [hidden, setHidden] = useState(false);
   const prefs = usePrefs();
