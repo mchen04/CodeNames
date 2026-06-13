@@ -1,0 +1,67 @@
+# Cipher gamemode — Blitz
+# Judges: fun 7.7 | balance 5.0 | clarity 7.0 (1-10, mean of 3 independent persona judges)
+# Edit freely, or copy this as a template for your own custom mode.
+---
+id: blitz
+name: Blitz
+emoji: ⚡
+tagline: Clue fast, guess faster — the clock is the real opponent.
+description: >-
+  Blitz is Codenames with the brakes cut. Spymasters get a brutal 30-second window to find a clue,
+  operatives get 25 seconds to act, and one wrong tap can end your whole turn. The full 5x5 board
+  and relentless timers turn every round into a heart-pounding sprint where hesitation costs you the
+  game.
+tags:
+  - fast
+  - timed
+  - high-energy
+  - party
+  - pressure
+difficulty: spicy
+players:
+  min: 4
+  recommended: 4-8
+board:
+  rows: 5
+  cols: 5
+teams:
+  - id: red
+    name: Red
+    color: "#ef4444"
+  - id: blue
+    name: Blue
+    color: "#3b82f6"
+distribution:
+  perTeam: 8
+  firstTeamBonus: 1
+  neutral: 7
+  assassins: 1
+clue:
+  allowZero: false
+  allowUnlimited: false
+  requireNumber: true
+  minNumber: 1
+  maxNumber: 4
+  forbidBoardWords: true
+turn:
+  guessRule: clue_plus_one
+  endTurnAllowed: true
+timers:
+  enabled: true
+  spymasterSeconds: 30
+  operativeSeconds: 25
+win:
+  assassinEndsGame: true
+  cooperative: false
+  coopClueBudget: 0
+mechanics:
+  suddenDeath: false
+  revealOnNeutralEndsTurn: true
+  spymasterSeesTimer: true
+defaults:
+  packs:
+    - classic
+    - simple
+    - party
+    - pop
+    - tech

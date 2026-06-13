@@ -1,0 +1,63 @@
+# Cipher gamemode — Teacher's Pet
+# Judges: fun 6.7 | balance 5.3 | clarity 8.7 (1-10, mean of 3 independent persona judges)
+# Edit freely, or copy this as a template for your own custom mode.
+---
+id: teacher
+name: Teacher's Pet
+emoji: 🍎
+tagline: Your first Codenames game, with training wheels that actually feel fun.
+description: >-
+  A tiny 4x4 board built from the simplest, friendliest words so nobody freezes up on their first
+  turn. Generous neutrals soften wrong guesses and a single lonely assassin keeps the stakes low
+  while everyone learns the ropes. Short, breezy rounds mean you can play three games in the time a
+  normal one takes.
+tags:
+  - beginner
+  - tutorial
+  - family
+  - friendly
+  - quick
+difficulty: chill
+players:
+  min: 2
+  recommended: 2-6
+board:
+  rows: 4
+  cols: 4
+teams:
+  - id: red
+    name: Red
+    color: "#ef4444"
+  - id: blue
+    name: Blue
+    color: "#3b82f6"
+distribution:
+  perTeam: 5
+  firstTeamBonus: 0
+  neutral: 5
+  assassins: 1
+clue:
+  allowZero: false
+  allowUnlimited: false
+  requireNumber: true
+  minNumber: 1
+  maxNumber: 3
+  forbidBoardWords: true
+turn:
+  guessRule: clue_plus_one
+  endTurnAllowed: true
+timers:
+  enabled: false
+  spymasterSeconds: 0
+  operativeSeconds: 0
+win:
+  assassinEndsGame: true
+  cooperative: false
+  coopClueBudget: 0
+mechanics:
+  suddenDeath: false
+  revealOnNeutralEndsTurn: true
+  spymasterSeesTimer: false
+defaults:
+  packs:
+    - simple

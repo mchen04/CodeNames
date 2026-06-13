@@ -1,0 +1,69 @@
+# Cipher gamemode — Unlimited
+# Judges: fun 7.7 | balance 5.3 | clarity 7.7 (1-10, mean of 3 independent persona judges)
+# Edit freely, or copy this as a template for your own custom mode.
+---
+id: unlimited
+name: Unlimited
+emoji: ♾️
+tagline: One word. Every agent. Call "unlimited" and there are no brakes until you're wrong.
+description: >-
+  Spymasters are pushed to find the giant connection and call the "unlimited" clue, letting their
+  team guess as many words as they dare on a single turn. But unlimited means no brakes: once your
+  team commits, you cannot voluntarily stop until you hit a wrong card. A perfect read can clear
+  your agents in one breathless run, but a lone assassin lurks in the grid, so every extra guess is
+  a roll of the dice. Numbered clues still let you play it safe and end your turn early; "unlimited"
+  trades that safety net for the whole board. High ceiling, high stakes, no brakes.
+tags:
+  - bold
+  - high-risk
+  - comeback
+  - big-clues
+  - swingy
+difficulty: spicy
+players:
+  min: 4
+  recommended: 4-8
+board:
+  rows: 5
+  cols: 5
+teams:
+  - id: red
+    name: Red
+    color: "#ef4444"
+  - id: blue
+    name: Blue
+    color: "#3b82f6"
+distribution:
+  perTeam: 9
+  firstTeamBonus: 0
+  neutral: 6
+  assassins: 1
+clue:
+  allowZero: true
+  allowUnlimited: true
+  requireNumber: false
+  minNumber: 1
+  maxNumber: 9
+  forbidBoardWords: true
+  unlimitedForfeitsEndTurn: true
+turn:
+  guessRule: unlimited
+  endTurnAllowed: true
+timers:
+  enabled: false
+  spymasterSeconds: 0
+  operativeSeconds: 0
+win:
+  assassinEndsGame: true
+  cooperative: false
+  coopClueBudget: 0
+mechanics:
+  suddenDeath: false
+  revealOnNeutralEndsTurn: true
+  spymasterSeesTimer: false
+defaults:
+  packs:
+    - classic
+    - tricky
+    - pop
+    - world

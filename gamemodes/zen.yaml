@@ -1,0 +1,66 @@
+# Cipher gamemode — Zen
+# Judges: fun 7.7 | balance 5.7 | clarity 8.7 (1-10, mean of 3 independent persona judges)
+# Edit freely, or copy this as a template for your own custom mode.
+---
+id: zen
+name: Zen
+emoji: 🍵
+tagline: No assassin, no clock, no pressure — just clever clues and good company.
+description: >-
+  A cozy, low-stakes take on the classic. There is no assassin to fear and no timer ticking down, so
+  spymasters can teach, operatives can think out loud, and a wrong guess simply passes the turn
+  instead of ending the game. Perfect for new players learning the ropes or veterans who want to
+  chill, sip something warm, and savor the wordplay.
+tags:
+  - cozy
+  - beginner-friendly
+  - relaxed
+  - no-assassin
+  - teaching
+difficulty: chill
+players:
+  min: 2
+  recommended: 4-8
+board:
+  rows: 5
+  cols: 5
+teams:
+  - id: red
+    name: Red
+    color: "#ef4444"
+  - id: blue
+    name: Blue
+    color: "#3b82f6"
+distribution:
+  perTeam: 8
+  firstTeamBonus: 0
+  neutral: 9
+  assassins: 0
+clue:
+  allowZero: true
+  allowUnlimited: false
+  requireNumber: true
+  minNumber: 1
+  maxNumber: 4
+  forbidBoardWords: true
+turn:
+  guessRule: clue_plus_one
+  endTurnAllowed: true
+timers:
+  enabled: false
+  spymasterSeconds: 0
+  operativeSeconds: 0
+win:
+  assassinEndsGame: false
+  cooperative: false
+  coopClueBudget: 0
+mechanics:
+  suddenDeath: false
+  revealOnNeutralEndsTurn: false
+  spymasterSeesTimer: false
+defaults:
+  packs:
+    - classic
+    - simple
+    - nature
+    - food

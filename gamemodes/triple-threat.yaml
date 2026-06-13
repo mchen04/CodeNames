@@ -1,0 +1,73 @@
+# Cipher gamemode — Triple Threat
+# Judges: fun 8.0 | balance 5.0 | clarity 4.7 (1-10, mean of 3 independent persona judges)
+# Edit freely, or copy this as a template for your own custom mode.
+---
+id: triple-threat
+name: Triple Threat
+emoji: 🔥
+tagline: Three teams, one board, one assassin — slip up and your team is out, not everyone.
+description: >-
+  Red, Blue, and Green all stake their claim on the same 6x6 grid, racing to contact their nine
+  agents before the others. Turn order runs Red, then Blue, then Green; to offset moving last,
+  Green's spymaster holds the single +1 bonus agent (ten contacts to make instead of nine). A lone
+  assassin lurks in the chaos: the team that flips it is knocked out on the spot, but the game does
+  NOT end — the other two teams keep playing, turning the assassin into a high-stakes comeback and
+  tension mechanic rather than an all-table sudden loss. With three spymasters bluffing in parallel
+  and every clue a gamble, it is loud, social, and gloriously unpredictable — the most fun you can
+  have arguing over a single word.
+tags:
+  - three-team
+  - chaotic
+  - social
+  - party
+  - free-for-all
+difficulty: spicy
+players:
+  min: 6
+  recommended: 9-12
+board:
+  rows: 6
+  cols: 6
+teams:
+  - id: red
+    name: Red
+    color: "#ef4444"
+  - id: blue
+    name: Blue
+    color: "#3b82f6"
+  - id: green
+    name: Green
+    color: "#22c55e"
+distribution:
+  perTeam: 9
+  firstTeamBonus: 1
+  neutral: 7
+  assassins: 1
+clue:
+  allowZero: true
+  allowUnlimited: false
+  requireNumber: true
+  minNumber: 1
+  maxNumber: 9
+  forbidBoardWords: true
+turn:
+  guessRule: clue_plus_one
+  endTurnAllowed: true
+timers:
+  enabled: true
+  spymasterSeconds: 0
+  operativeSeconds: 90
+win:
+  assassinEndsGame: false
+  cooperative: false
+  coopClueBudget: 0
+mechanics:
+  suddenDeath: false
+  revealOnNeutralEndsTurn: true
+  spymasterSeesTimer: true
+defaults:
+  packs:
+    - classic
+    - party
+    - pop
+    - tricky

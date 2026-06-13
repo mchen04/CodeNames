@@ -1,0 +1,65 @@
+# Cipher gamemode — Classic
+# Judges: fun 8.3 | balance 9.0 | clarity 7.7 (1-10, mean of 3 independent persona judges)
+# Edit freely, or copy this as a template for your own custom mode.
+---
+id: classic
+name: Classic
+emoji: 🕵️
+tagline: Two spymasters, one word at a time, and the agents who must never blow their cover.
+description: >-
+  The definitive Codenames experience on a 5x5 grid of 25 words. Two rival spymasters give one-word
+  clues to lead their operatives to the right agents while dodging seven innocent bystanders and the
+  one assassin who ends it all. First team to contact all their agents wins — but a single careless
+  guess can hand the game away.
+tags:
+  - classic
+  - 2-team
+  - balanced
+  - definitive
+  - party
+difficulty: standard
+players:
+  min: 4
+  recommended: 4-8
+board:
+  rows: 5
+  cols: 5
+teams:
+  - id: red
+    name: Red
+    color: "#ef4444"
+  - id: blue
+    name: Blue
+    color: "#3b82f6"
+distribution:
+  perTeam: 8
+  firstTeamBonus: 1
+  neutral: 7
+  assassins: 1
+clue:
+  allowZero: true
+  allowUnlimited: true
+  requireNumber: true
+  minNumber: 0
+  maxNumber: 9
+  forbidBoardWords: true
+turn:
+  guessRule: clue_plus_one
+  endTurnAllowed: true
+timers:
+  enabled: false
+  spymasterSeconds: 0
+  operativeSeconds: 0
+win:
+  assassinEndsGame: true
+  cooperative: false
+  coopClueBudget: 0
+mechanics:
+  suddenDeath: false
+  revealOnNeutralEndsTurn: true
+  spymasterSeesTimer: false
+defaults:
+  packs:
+    - classic
+    - simple
+    - tricky

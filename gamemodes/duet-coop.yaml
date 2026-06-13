@@ -1,0 +1,64 @@
+# Cipher gamemode — Duet Co-op
+# Judges: fun 8.0 | balance 6.0 | clarity 6.7 (1-10, mean of 3 independent persona judges)
+# Edit freely, or copy this as a template for your own custom mode.
+---
+id: duet-coop
+name: Duet Co-op
+emoji: 🤝
+tagline: >-
+  One team, one board, one shared race against the clock to find every agent before the budget runs
+  dry.
+description: >-
+  Everyone plays on the same side, taking turns as spymaster and guesser to uncover all 15 agents
+  hidden on the board. You only get a limited budget of clues, so every word has to pull its weight
+  — and two lurking assassins mean a careless guess costs you a precious clue and ends your turn,
+  but never the mission outright. It is tense, collaborative, and endlessly replayable.
+tags:
+  - coop
+  - duet
+  - teamwork
+  - budget
+  - tense
+difficulty: spicy
+players:
+  min: 2
+  recommended: 2-6
+board:
+  rows: 5
+  cols: 5
+teams:
+  - id: red
+    name: Agents
+    color: "#22c55e"
+distribution:
+  perTeam: 15
+  firstTeamBonus: 0
+  neutral: 8
+  assassins: 2
+clue:
+  allowZero: false
+  allowUnlimited: false
+  requireNumber: true
+  minNumber: 1
+  maxNumber: 9
+  forbidBoardWords: true
+turn:
+  guessRule: clue_plus_one
+  endTurnAllowed: true
+timers:
+  enabled: false
+  spymasterSeconds: 0
+  operativeSeconds: 0
+win:
+  assassinEndsGame: false
+  cooperative: true
+  coopClueBudget: 9
+mechanics:
+  suddenDeath: false
+  revealOnNeutralEndsTurn: true
+  spymasterSeesTimer: false
+defaults:
+  packs:
+    - classic
+    - simple
+    - tricky

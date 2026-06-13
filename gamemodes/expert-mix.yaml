@@ -1,0 +1,66 @@
+# Cipher gamemode — Expert Mix
+# Judges: fun 5.7 | balance 4.3 | clarity 4.7 (1-10, mean of 3 independent persona judges)
+# Edit freely, or copy this as a template for your own custom mode.
+---
+id: expert-mix
+name: Expert Mix
+emoji: 🧠
+tagline: >-
+  Abstract words and naked clues, with the assassin always one bad read away — for crews who've
+  stopped guessing easy.
+description: >
+  A board built from hard, abstract vocabulary where every clue arrives without a number, so
+  operatives must infer how far the thread reaches. A widened neutral field punishes lazy
+  connections while the lone assassin keeps the tension high without tipping games into constant
+  sudden-death. Both teams chase eight cards on even footing, so wins are earned by reading ideas no
+  one else would dare — not by the luck of going first.
+tags:
+  - hardcore
+  - abstract
+  - numberless
+  - high-stakes
+  - veterans
+difficulty: expert
+players:
+  min: 4
+  recommended: 6-8
+board:
+  rows: 5
+  cols: 5
+teams:
+  - id: red
+    name: Red
+    color: "#ef4444"
+  - id: blue
+    name: Blue
+    color: "#3b82f6"
+distribution:
+  perTeam: 8
+  firstTeamBonus: 0
+  neutral: 8
+  assassins: 1
+clue:
+  allowUnlimited: false
+  requireNumber: false
+  forbidBoardWords: true
+turn:
+  guessRule: unlimited
+  endTurnAllowed: true
+timers:
+  enabled: true
+  spymasterSeconds: 150
+  operativeSeconds: 75
+win:
+  assassinEndsGame: true
+  cooperative: false
+  coopClueBudget: 0
+mechanics:
+  suddenDeath: false
+  revealOnNeutralEndsTurn: true
+  spymasterSeesTimer: true
+defaults:
+  packs:
+    - classic
+    - tricky
+    - myth
+    - world

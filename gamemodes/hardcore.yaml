@@ -1,0 +1,65 @@
+# Cipher gamemode — Hardcore
+# Judges: fun 5.0 | balance 4.3 | clarity 6.7 (1-10, mean of 3 independent persona judges)
+# Edit freely, or copy this as a template for your own custom mode.
+---
+id: hardcore
+name: Hardcore
+emoji: 💀
+tagline: One word, two guesses, no safety net — deduction for the merciless.
+description: >
+  Spymasters give a single naked word with no number attached, and operatives get up to two guesses
+  to honor it before the turn snaps shut. With two assassins lurking and almost no margin for sloppy
+  thinking, every clue is a high-wire act of pure inference — but a second guess gives a trailing
+  team a sliver of catch-up. This is CodeNames stripped to the bone for veterans who find the normal
+  game too forgiving.
+tags:
+  - hardcore
+  - deduction
+  - expert
+  - numberless
+  - low-guess
+difficulty: expert
+players:
+  min: 4
+  recommended: 4-8
+board:
+  rows: 5
+  cols: 5
+teams:
+  - id: red
+    name: Red
+    color: "#ef4444"
+  - id: blue
+    name: Blue
+    color: "#3b82f6"
+distribution:
+  perTeam: 8
+  firstTeamBonus: 0
+  neutral: 7
+  assassins: 2
+clue:
+  allowZero: false
+  allowUnlimited: false
+  requireNumber: false
+  forbidBoardWords: true
+turn:
+  guessRule: 2
+  endTurnAllowed: false
+timers:
+  enabled: true
+  spymasterSeconds: 90
+  operativeSeconds: 45
+win:
+  assassinEndsGame: true
+  cooperative: false
+  coopClueBudget: 0
+mechanics:
+  suddenDeath: false
+  revealOnNeutralEndsTurn: true
+  spymasterSeesTimer: true
+defaults:
+  packs:
+    - classic
+    - tricky
+    - world
+    - myth

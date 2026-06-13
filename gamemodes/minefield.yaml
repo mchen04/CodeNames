@@ -1,0 +1,71 @@
+# Cipher gamemode — Minefield
+# Judges: fun 6.7 | balance 5.3 | clarity 8.7 (1-10, mean of 3 independent persona judges)
+# Edit freely, or copy this as a template for your own custom mode.
+---
+id: minefield
+name: Minefield
+emoji: 💣
+tagline: >-
+  Two mines are buried in the grid — the first one you hit is a heart-stopping near-miss, the second
+  ends everything.
+description: >-
+  A near-standard 5x5 board rigged with two assassins and only five neutral bystanders, so the
+  safety net is thin and careful steps win. The first mine you step on is a dud: it fizzles, ends
+  your turn, and gets revealed as a defused mine — a gut-punch reprieve that makes the whole table
+  exhale. The second mine is live and loses the game. Spymasters thread clues in small, deliberate
+  steps while operatives sweat every single tap. Tense, easy to explain, and brutally fun for
+  players who think one wrong guess is exciting.
+tags:
+  - high-stakes
+  - tense
+  - deadly
+  - double-assassin
+  - hardcore
+difficulty: spicy
+players:
+  min: 4
+  recommended: 4-8
+board:
+  rows: 5
+  cols: 5
+teams:
+  - id: red
+    name: Red
+    color: "#ef4444"
+  - id: blue
+    name: Blue
+    color: "#3b82f6"
+distribution:
+  perTeam: 9
+  firstTeamBonus: 0
+  neutral: 5
+  assassins: 2
+clue:
+  allowZero: true
+  allowUnlimited: false
+  requireNumber: true
+  minNumber: 1
+  maxNumber: 4
+  forbidBoardWords: true
+turn:
+  guessRule: clue_plus_one
+  endTurnAllowed: true
+timers:
+  enabled: false
+  spymasterSeconds: 0
+  operativeSeconds: 0
+win:
+  assassinEndsGame: true
+  cooperative: false
+  coopClueBudget: 0
+mechanics:
+  suddenDeath: false
+  revealOnNeutralEndsTurn: true
+  spymasterSeesTimer: false
+  firstAssassinIsDud: true
+  firstAssassinEndsTurn: true
+defaults:
+  packs:
+    - classic
+    - simple
+    - tricky

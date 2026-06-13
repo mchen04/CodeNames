@@ -1,0 +1,69 @@
+# Cipher gamemode — Marathon
+# Judges: fun 5.7 | balance 5.3 | clarity 7.7 (1-10, mean of 3 independent persona judges)
+# Edit freely, or copy this as a template for your own custom mode.
+---
+id: marathon
+name: Marathon
+emoji: 🏃
+tagline: >-
+  A tense 5x5 sprint where twin assassins make every clue a gamble and the final tile decides it
+  all.
+description: >
+  Marathon trims the hunt to a tight 5x5 board where Red and Blue race eight agents apiece across a
+  generous field of neutrals. With no head start for the opening team and twin assassins lurking,
+  every clue is a calculated risk and every missed guess stings. It's the brisk, nerve-wracking game
+  for crews who want their spymaster to sweat without the dead air.
+tags:
+  - tense
+  - party
+  - balanced
+  - team
+  - twin-assassins
+difficulty: spicy
+players:
+  min: 4
+  recommended: 4-8
+board:
+  rows: 5
+  cols: 5
+teams:
+  - id: red
+    name: Red
+    color: "#ef4444"
+  - id: blue
+    name: Blue
+    color: "#3b82f6"
+distribution:
+  perTeam: 8
+  firstTeamBonus: 0
+  neutral: 7
+  assassins: 2
+clue:
+  allowZero: true
+  allowUnlimited: false
+  requireNumber: true
+  minNumber: 1
+  maxNumber: 6
+  forbidBoardWords: true
+turn:
+  guessRule: clue_plus_one
+  endTurnAllowed: true
+timers:
+  enabled: true
+  spymasterSeconds: 120
+  operativeSeconds: 90
+win:
+  assassinEndsGame: true
+  cooperative: false
+  coopClueBudget: 0
+mechanics:
+  suddenDeath: false
+  revealOnNeutralEndsTurn: true
+  spymasterSeesTimer: true
+defaults:
+  packs:
+    - classic
+    - tricky
+    - world
+    - nature
+    - pop

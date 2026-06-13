@@ -1,0 +1,66 @@
+# Cipher gamemode — Speedrun Co-op
+# Judges: fun 7.0 | balance 5.0 | clarity 6.3 (1-10, mean of 3 independent persona judges)
+# Edit freely, or copy this as a template for your own custom mode.
+---
+id: speedrun-coop
+name: Speedrun Co-op
+emoji: ⏱️
+tagline: >-
+  One team, one assassin, and a ticking clock — clear the board together before you run out of
+  clues.
+description: >-
+  A cooperative race for your whole table: work together to contact all 16 agents within a forgiving
+  clue budget while a friendly countdown keeps each guessing phase moving. Spymasters pack as much
+  meaning as they can into each clue, and operatives are nudged to commit before the timer lapses —
+  but the margins are generous enough for first-timers to laugh, learn, and find their rhythm. Clear
+  every agent together to win; only the lone assassin ends the run on the spot, so a few missteps
+  just cost you clues, not the game.
+tags:
+  - coop
+  - speedrun
+  - timed
+  - teamwork
+  - beginner-friendly
+difficulty: standard
+players:
+  min: 2
+  recommended: 3-6
+board:
+  rows: 5
+  cols: 5
+teams:
+  - id: red
+    name: Crew
+    color: "#ef4444"
+distribution:
+  perTeam: 16
+  firstTeamBonus: 0
+  neutral: 8
+  assassins: 1
+clue:
+  allowZero: false
+  allowUnlimited: false
+  requireNumber: true
+  minNumber: 1
+  maxNumber: 4
+  forbidBoardWords: true
+turn:
+  guessRule: clue_plus_one
+  endTurnAllowed: true
+timers:
+  enabled: true
+  spymasterSeconds: 60
+  operativeSeconds: 45
+win:
+  assassinEndsGame: true
+  cooperative: true
+  coopClueBudget: 9
+mechanics:
+  suddenDeath: false
+  revealOnNeutralEndsTurn: true
+  spymasterSeesTimer: true
+defaults:
+  packs:
+    - classic
+    - simple
+    - tricky

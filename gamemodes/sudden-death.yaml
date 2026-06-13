@@ -1,0 +1,67 @@
+# Cipher gamemode — Sudden Death
+# Judges: fun 5.3 | balance 3.7 | clarity 7.3 (1-10, mean of 3 independent persona judges)
+# Edit freely, or copy this as a template for your own custom mode.
+---
+id: sudden-death
+name: Sudden Death
+emoji: 💀
+tagline: One second chance, then one wrong guess ends it — guess like your life depends on it.
+description: >-
+  Standard Codenames rules with a merciless twist. Each team starts with a single second-chance
+  token that absorbs their first wrong touch — a neutral bystander, the lurking assassin, or an
+  enemy agent — so one early slip won't instantly end the night. Once that token is spent, sudden
+  death rules: the next wrong touch ends the game on the spot and hands victory to the other side.
+  Spymasters give razor-tight clues, operatives sweat every tile, and a single brave-or-foolish
+  extra guess can win it all or throw it away.
+tags:
+  - high-stakes
+  - tense
+  - hardcore
+  - classic-plus
+  - one-mistake
+difficulty: expert
+players:
+  min: 4
+  recommended: 4-8
+board:
+  rows: 5
+  cols: 5
+teams:
+  - id: red
+    name: Red
+    color: "#ef4444"
+  - id: blue
+    name: Blue
+    color: "#3b82f6"
+distribution:
+  perTeam: 8
+  firstTeamBonus: 0
+  neutral: 8
+  assassins: 1
+clue:
+  allowZero: true
+  allowUnlimited: false
+  requireNumber: true
+  minNumber: 1
+  maxNumber: 8
+  forbidBoardWords: true
+turn:
+  guessRule: clue_plus_one
+timers:
+  enabled: false
+  spymasterSeconds: 0
+  operativeSeconds: 0
+win:
+  assassinEndsGame: true
+  cooperative: false
+  coopClueBudget: 0
+mechanics:
+  suddenDeath: true
+  secondChanceToken: true
+  secondChanceTokensPerTeam: 1
+  spymasterSeesTimer: false
+defaults:
+  packs:
+    - classic
+    - tricky
+    - simple

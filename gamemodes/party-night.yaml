@@ -1,0 +1,68 @@
+# Cipher gamemode — Party Night
+# Judges: fun 8.7 | balance 6.7 | clarity 8.3 (1-10, mean of 3 independent persona judges)
+# Edit freely, or copy this as a template for your own custom mode.
+---
+id: party-night
+name: Party Night
+emoji: 🎉
+tagline: Loud, loose, and forgiving — Codenames for the snack-and-laugh crowd, not the spreadsheet crowd.
+description: >-
+  A breezy 5x5 built for an 18+ party-pack night where the goal is cackling at ridiculous one-word
+  clues, not out-thinking your friends. A third of the board is harmless bystanders, so most
+  slip-ups just pass the turn instead of punishing you, while two assassins lurking in the mix keep
+  enough danger to make the room gasp. Clue numbers stay small so turns snap by and nobody
+  monologues. No clocks, no pressure — just keep the drinks flowing and the clues weird.
+tags:
+  - casual
+  - party
+  - 18plus
+  - no-timer
+  - forgiving
+  - social
+difficulty: chill
+players:
+  min: 4
+  recommended: 6-10
+board:
+  rows: 5
+  cols: 5
+teams:
+  - id: red
+    name: Red
+    color: "#ef4444"
+  - id: blue
+    name: Blue
+    color: "#3b82f6"
+distribution:
+  perTeam: 7
+  firstTeamBonus: 1
+  neutral: 8
+  assassins: 2
+clue:
+  allowZero: true
+  allowUnlimited: false
+  requireNumber: true
+  minNumber: 0
+  maxNumber: 4
+  forbidBoardWords: true
+turn:
+  guessRule: clue_plus_one
+  endTurnAllowed: true
+timers:
+  enabled: false
+  spymasterSeconds: 0
+  operativeSeconds: 0
+win:
+  assassinEndsGame: true
+  cooperative: false
+  coopClueBudget: 0
+mechanics:
+  suddenDeath: false
+  revealOnNeutralEndsTurn: true
+  spymasterSeesTimer: false
+defaults:
+  packs:
+    - party
+    - pop
+    - classic
+    - food

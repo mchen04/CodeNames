@@ -1,0 +1,41 @@
+{
+  "name": "codenames",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A clean, modern, realtime CodeNames — PartyKit backend, configurable YAML gamemodes, large curated wordbank.",
+  "scripts": {
+    "gen": "node scripts/build-data.mjs",
+    "predev": "npm run gen",
+    "prebuild": "npm run gen",
+    "dev": "concurrently -k -n web,party -c blue,magenta \"vite\" \"partykit dev\"",
+    "dev:web": "vite",
+    "dev:party": "partykit dev",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "deploy:party": "partykit deploy"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "framer-motion": "^11.11.17",
+    "js-yaml": "^4.1.0",
+    "nanoid": "^5.0.9",
+    "partysocket": "^1.0.2",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.0",
+    "partykit": "^0.0.115",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}

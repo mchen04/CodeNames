@@ -1,0 +1,65 @@
+# Cipher gamemode — Pressure Cooker
+# Judges: fun 7.7 | balance 5.7 | clarity 7.7 (1-10, mean of 3 independent persona judges)
+# Edit freely, or copy this as a template for your own custom mode.
+---
+id: pressure-cooker
+name: Pressure Cooker
+emoji: ⏲️
+tagline: The spymaster sips coffee while the guessers race a ticking clock.
+description: >
+  Spymasters get all the time in the world to craft the perfect clue, but the moment they hand it
+  off the heat is on: operatives have just seconds to lock in every guess before the buzzer ends
+  their turn. The split-second panic of the guessing seat turns clean clues into frantic gambles,
+  and one rushed tap can hand the round to the other team.
+tags:
+  - timed
+  - asymmetric
+  - tense
+  - party
+difficulty: spicy
+players:
+  min: 4
+  recommended: 4-8
+board:
+  rows: 5
+  cols: 5
+teams:
+  - id: red
+    name: Red
+    color: "#ef4444"
+  - id: blue
+    name: Blue
+    color: "#3b82f6"
+distribution:
+  perTeam: 8
+  firstTeamBonus: 1
+  neutral: 7
+  assassins: 1
+clue:
+  allowZero: true
+  allowUnlimited: false
+  requireNumber: true
+  minNumber: 1
+  maxNumber: 4
+  forbidBoardWords: true
+turn:
+  guessRule: clue_plus_one
+  endTurnAllowed: true
+timers:
+  enabled: true
+  spymasterSeconds: 0
+  operativeSeconds: 60
+win:
+  assassinEndsGame: true
+  cooperative: false
+  coopClueBudget: 0
+mechanics:
+  suddenDeath: false
+  revealOnNeutralEndsTurn: true
+  spymasterSeesTimer: true
+defaults:
+  packs:
+    - classic
+    - party
+    - pop
+    - food

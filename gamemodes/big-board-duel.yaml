@@ -1,0 +1,66 @@
+# Cipher gamemode — Big Board Duel
+# Judges: fun 6.3 | balance 6.0 | clarity 6.3 (1-10, mean of 3 independent persona judges)
+# Edit freely, or copy this as a template for your own custom mode.
+---
+id: big-board-duel
+name: Big Board Duel
+emoji: 🗺️
+tagline: A sprawling 36-cell battlefield where patience and tactics beat luck.
+description: >
+  Two teams race across a massive 6x6 grid with twelve agents each to uncover, but a thick field of
+  eleven neutrals turns every clue into a minefield of dead-end guesses. With a lone assassin hiding
+  in the crowd, the smartest spymaster - not the fastest - wins this long, cerebral duel. Clues cap
+  at five, so no single lucky mega-clue can swing the board: only patient, tactical play prevails.
+tags:
+  - duel
+  - big-board
+  - tactical
+  - longer-game
+  - neutral-heavy
+difficulty: spicy
+players:
+  min: 4
+  recommended: 6-8
+board:
+  rows: 6
+  cols: 6
+teams:
+  - id: red
+    name: Red
+    color: "#ef4444"
+  - id: blue
+    name: Blue
+    color: "#3b82f6"
+distribution:
+  perTeam: 12
+  firstTeamBonus: 0
+  neutral: 11
+  assassins: 1
+clue:
+  allowZero: true
+  allowUnlimited: false
+  requireNumber: true
+  minNumber: 0
+  maxNumber: 5
+  forbidBoardWords: true
+turn:
+  guessRule: clue_plus_one
+  endTurnAllowed: true
+timers:
+  enabled: true
+  spymasterSeconds: 150
+  operativeSeconds: 100
+win:
+  assassinEndsGame: true
+  cooperative: false
+  coopClueBudget: 0
+mechanics:
+  suddenDeath: false
+  revealOnNeutralEndsTurn: true
+  spymasterSeesTimer: true
+defaults:
+  packs:
+    - classic
+    - tricky
+    - world
+    - tech

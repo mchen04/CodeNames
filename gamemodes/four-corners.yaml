@@ -1,0 +1,74 @@
+# Cipher gamemode — Four Corners
+# Judges: fun 7.7 | balance 4.0 | clarity 5.7 (1-10, mean of 3 independent persona judges)
+# Edit freely, or copy this as a template for your own custom mode.
+---
+id: four-corners
+name: Four Corners
+emoji: 🌐
+tagline: Four teams, one giant board, and a free-for-all scramble where every clue is a gamble.
+description: >
+  Four rival teams crowd around a sprawling 6x6 grid, each racing to contact their seven agents
+  before anyone else clears the board. Two assassins lurk in the mix, so a reckless guess knocks
+  your own team out of the round while the others play on — spicy stakes without ending everyone's
+  night. Loud, fast, and gloriously unpredictable, it's the ultimate party showdown.
+tags:
+  - party
+  - chaos
+  - four-team
+  - big-board
+  - free-for-all
+difficulty: spicy
+players:
+  min: 8
+  recommended: 8-16
+board:
+  rows: 6
+  cols: 6
+teams:
+  - id: red
+    name: Red
+    color: "#ef4444"
+  - id: blue
+    name: Blue
+    color: "#3b82f6"
+  - id: green
+    name: Green
+    color: "#22c55e"
+  - id: amber
+    name: Amber
+    color: "#f59e0b"
+distribution:
+  perTeam: 7
+  firstTeamBonus: 0
+  neutral: 6
+  assassins: 2
+clue:
+  allowZero: true
+  allowUnlimited: false
+  requireNumber: true
+  minNumber: 1
+  maxNumber: 9
+  forbidBoardWords: true
+turn:
+  guessRule: clue_plus_one
+  endTurnAllowed: true
+  enemyAgentEndsTurn: true
+timers:
+  enabled: true
+  spymasterSeconds: 120
+  operativeSeconds: 60
+win:
+  assassinEndsGame: false
+  assassinEliminatesGuesserOnly: true
+  cooperative: false
+  coopClueBudget: 0
+mechanics:
+  suddenDeath: false
+  revealOnNeutralEndsTurn: true
+  spymasterSeesTimer: true
+defaults:
+  packs:
+    - classic
+    - party
+    - pop
+    - tricky

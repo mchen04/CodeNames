@@ -1,0 +1,65 @@
+# Cipher gamemode — Gauntlet
+# Judges: fun 6.3 | balance 6.0 | clarity 7.0 (1-10, mean of 3 independent persona judges)
+# Edit freely, or copy this as a template for your own custom mode.
+---
+id: gauntlet
+name: Gauntlet
+emoji: ⚔️
+tagline: Fewer hiding spots and clues that must land — run the gauntlet.
+description: >-
+  A tightened 5x5 where the safe neutral cushion is trimmed to just four cells, so every loose clue
+  can still end your run. The standard guess rule keeps your bonus guess (n+1) alive, rewarding
+  spymasters who size their clues precisely while giving operatives room to stop early when a clue
+  feels shaky. One assassin, a thin cushion, and the freedom to bail: the better caller wins.
+tags:
+  - tense
+  - precision
+  - high-stakes
+  - versus
+difficulty: spicy
+players:
+  min: 4
+  recommended: 4-8
+board:
+  rows: 5
+  cols: 5
+teams:
+  - id: red
+    name: Red
+    color: "#ef4444"
+  - id: blue
+    name: Blue
+    color: "#3b82f6"
+distribution:
+  perTeam: 9
+  firstTeamBonus: 1
+  neutral: 5
+  assassins: 1
+clue:
+  allowZero: true
+  allowUnlimited: false
+  requireNumber: true
+  minNumber: 1
+  maxNumber: 9
+  forbidBoardWords: true
+turn:
+  guessRule: standard
+  endTurnAllowed: true
+timers:
+  enabled: false
+  spymasterSeconds: 0
+  operativeSeconds: 0
+win:
+  assassinEndsGame: true
+  cooperative: false
+  coopClueBudget: 0
+mechanics:
+  suddenDeath: false
+  revealOnNeutralEndsTurn: true
+  spymasterSeesTimer: false
+defaults:
+  packs:
+    - classic
+    - tricky
+    - world
+    - myth

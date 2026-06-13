@@ -1,0 +1,68 @@
+# Cipher gamemode — Assassin's Creed
+# Judges: fun 7.0 | balance 4.7 | clarity 8.7 (1-10, mean of 3 independent persona judges)
+# Edit freely, or copy this as a template for your own custom mode.
+---
+id: assassins-creed
+name: Assassin's Creed
+emoji: 🗡️
+tagline: >-
+  Three assassins lurk on a standard board — the first you touch is a near-miss, the second ends
+  your creed.
+description: >-
+  A classic 5x5 grid, but with THREE assassins hidden among the agents instead of one. The twist
+  that keeps the table laughing instead of groaning — the FIRST assassin your team contacts is a
+  scary near-miss that merely ends your turn, but the SECOND is lethal and loses the game.
+  Spymasters must thread clues through a minefield, and every operative guess is a gamble. With a
+  full 7-tile neutral buffer, a wrong guess usually just costs a turn — but the minefield tension
+  never lets up. The first team to contact all their agents wins, if they survive the creed.
+tags:
+  - deadly
+  - tense
+  - classic-plus
+  - high-stakes
+difficulty: spicy
+players:
+  min: 4
+  recommended: 4-8
+board:
+  rows: 5
+  cols: 5
+teams:
+  - id: red
+    name: Red
+    color: "#ef4444"
+  - id: blue
+    name: Blue
+    color: "#3b82f6"
+distribution:
+  perTeam: 7
+  firstTeamBonus: 1
+  neutral: 7
+  assassins: 3
+clue:
+  allowZero: true
+  allowUnlimited: false
+  requireNumber: true
+  minNumber: 1
+  maxNumber: 9
+  forbidBoardWords: true
+turn:
+  guessRule: clue_plus_one
+  endTurnAllowed: true
+timers:
+  enabled: false
+  spymasterSeconds: 0
+  operativeSeconds: 0
+win:
+  assassinEndsGame: true
+  cooperative: false
+  coopClueBudget: 0
+mechanics:
+  suddenDeath: false
+  revealOnNeutralEndsTurn: true
+  spymasterSeesTimer: false
+defaults:
+  packs:
+    - classic
+    - simple
+    - tricky
