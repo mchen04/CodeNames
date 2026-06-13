@@ -10,4 +10,4 @@ export {
   getPack,
   buildWordPool,
 } from "../../shared/builtins";
-export { TOTAL_WORDS, MODE_COUNT, GENERATED_AT } from "../../shared/gamedata";
+export { TOTAL_WORDS, MODE_COUNT } from "../../shared/gamedata";

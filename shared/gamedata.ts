@@ -2,7 +2,6 @@
 // Source of truth: gamemodes/*.yaml and data/wordbank.json. Run `npm run gen`.
 import type { WordPack } from "./types";
 
-export const GENERATED_AT = "2026-06-13T08:41:10.437Z";
 export const MODE_COUNT = 20;
 export const TOTAL_WORDS = 1951;
 

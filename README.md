@@ -119,6 +119,15 @@ The 20 built‑ins were each rated by three independent persona judges (a casual
 
 ---
 
+## 🔒 Security & quality
+
+- **Hidden information is a server guarantee.** The key card never crosses the wire to operatives or spectators — the server sends each connection a role‑filtered view, and team/role seats lock the moment a game starts, so a crafted client can't switch to spymaster mid‑game to peek. There's a regression assertion for this in `scripts/sim-game.mjs`.
+- **Pure, tested rules.** All game logic lives in `shared/engine.ts` (no I/O) and is exercised end‑to‑end over real WebSockets by `sim-game.mjs` (full 2‑team game) and `sim-coop.mjs` (cooperative) — win detection, turn rotation, guess limits, and the key‑leak check.
+- **Reviewed.** A 5‑agent adversarial UI/gameplay review plus a 4‑cycle [`criticality-loop`](docs/criticality-loop.log.md) (independent fresh‑context auditors across structural / deslop / correctness lenses) hardened the build — ~26 fixes, including a Critical mid‑game key‑leak and an expired‑timer recovery bug.
+- **Validated config.** Custom YAML gamemodes flow through one strict `validateGamemode()` (bounded board/teams/timers; distribution must exactly fill the board), so a pasted mode can't crash or abuse a room.
+
+---
+
 ## 🧱 Project structure
 
 ```
@@ -131,7 +140,18 @@ scripts/
 shared/               types, schema validation, pure engine, registry
 party/server.ts       authoritative PartyKit server
 src/                  React client (components, lib)
-docs/                 research, audits, architecture, screenshots
+docs/                 research, audits, architecture, deployment, criticality log, screenshots
 ```
+
+### Docs index
+
+| Doc | What's in it |
+|---|---|
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | server/client split, hidden‑info model, data flow |
+| [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | live status + the PartyKit blocker + two ways to get realtime live |
+| [docs/research.md](docs/research.md) | competitive survey → "how we win" product direction |
+| [docs/wordbank-audit.md](docs/wordbank-audit.md) | per‑pack independent safety + quality audit log |
+| [docs/gamemodes-judging.md](docs/gamemodes-judging.md) | fun / balance / clarity scores for all 20 modes |
+| [docs/criticality-loop.log.md](docs/criticality-loop.log.md) | the 4‑cycle audit‑and‑fix record |
 
 Built with PartyKit · React · Vite · Tailwind · TypeScript.
