@@ -198,9 +198,9 @@ export default class CipherServer implements Party.Server {
         break;
       }
       case "joinTeam": {
-        if (state.settings.lockTeamsOnStart && state.phase !== "lobby") {
-          return this.toast(sender, "error", "Teams are locked for this game.");
-        }
+        // Seats lock once the game starts — critical: a mid-game role switch
+        // to "spymaster" would otherwise leak the key card via the filtered view.
+        if (state.phase !== "lobby") return this.toast(sender, "error", "Teams lock once the game starts — wait for the next round.");
         const valid = msg.team === null || state.mode.teams.some((t) => t.id === msg.team);
         if (!valid) return;
         player.team = msg.team;
@@ -210,19 +210,19 @@ export default class CipherServer implements Party.Server {
       }
       case "setRole": {
         if (!player.team) return this.toast(sender, "error", "Join a team first.");
-        if (state.phase === "playing" && state.settings.lockTeamsOnStart) {
-          return this.toast(sender, "error", "Roles are locked during the game.");
-        }
+        if (state.phase !== "lobby") return this.toast(sender, "error", "Roles lock once the game starts.");
         player.role = msg.role;
         if (msg.role === "spymaster") this.demoteOtherSpymasters(player);
         break;
       }
       case "autoBalance":
         this.requireHost(player);
+        if (state.phase !== "lobby") return;
         this.autoBalance();
         break;
       case "randomizeTeams":
         this.requireHost(player);
+        if (state.phase !== "lobby") return;
         this.randomizeTeams();
         break;
       case "kick": {
@@ -282,7 +282,6 @@ export default class CipherServer implements Party.Server {
         if (typeof s.oneSpymasterPerTeam === "boolean") next.oneSpymasterPerTeam = s.oneSpymasterPerTeam;
         if (typeof s.bestOf === "number") next.bestOf = Math.max(1, Math.min(9, Math.round(s.bestOf)));
         if (typeof s.allowSpectatorChat === "boolean") next.allowSpectatorChat = s.allowSpectatorChat;
-        if (typeof s.lockTeamsOnStart === "boolean") next.lockTeamsOnStart = s.lockTeamsOnStart;
         state.settings = next;
         break;
       }

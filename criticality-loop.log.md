@@ -6,3 +6,4 @@ Independent fresh-context audit subagents (thermo-nuclear structural + deslop + 
 
 | # | verdict | findings (C/I/O) | commits | tests | notes |
 |---|---|---|---|---|---|
+| 1 | BLOCK | 4/7/3 | 1 | ✅ | dead filter, expired-alarm recovery, guess toast, teamMembers()+emit() dedup, EndOverlay event prop, typed CSS var, WaitingHint extract; skipped 4 Optional |

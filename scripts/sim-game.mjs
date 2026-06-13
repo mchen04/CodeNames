@@ -81,6 +81,19 @@ async function main() {
   const hiddenForOp = opBoard.every((t) => t.revealed || t.owner === "hidden");
   assert(hiddenForOp, "operative board hides all unrevealed owners (no key leak)");
 
+  // SECURITY: an operative must NOT be able to role-switch to spymaster mid-game
+  // and peek the key card (seats lock once the game starts).
+  redOp.errors.length = 0;
+  redOp.send({ t: "setRole", role: "spymaster" });
+  redOp.send({ t: "joinTeam", team: "blue", role: "spymaster" });
+  await sleep(300);
+  assert(redOp.view.you.role === "operative", "mid-game setRole is rejected (still operative)");
+  assert(redOp.view.you.team === "red", "mid-game team switch is rejected (still red)");
+  assert(redOp.view.you.canSeeKey === false, "mid-game role switch cannot reveal the key");
+  assert(redOp.view.state.board.every((t) => t.revealed || t.owner === "hidden"), "board still hidden after exploit attempt");
+  assert(redOp.errors.length >= 1, "server rejected the exploit with an error toast");
+  redOp.errors.length = 0; // expected rejections — clear before the clean-run check
+
   // Drive the game.
   let guard = 0;
   while (guard++ < 80) {

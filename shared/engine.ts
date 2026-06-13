@@ -130,9 +130,15 @@ export function guessLimit(mode: Gamemode, count: number): number {
   }
 }
 
-/** Non-eliminated opponents (teams that haven't already contacted all agents). */
-export function liveTeams(state: RoomState): string[] {
-  return state.mode.teams.map((t) => t.id).filter((id) => (state.scores[id] ?? 0) > 0);
+/**
+ * When a team loses outright (hit the assassin, or sudden-death), the win is
+ * handed to the opponent closest to finishing — the one with the FEWEST agents
+ * left to contact. Ties break to `mode.teams` order (sort is stable and the
+ * opponents are already in that order).
+ */
+export function pickLosingHandoff(state: RoomState, losingTeam: string): string | null {
+  const opponents = state.mode.teams.map((t) => t.id).filter((id) => id !== losingTeam);
+  return opponents.slice().sort((a, b) => (state.scores[a] ?? 99) - (state.scores[b] ?? 99))[0] ?? null;
 }
 
 /** Advance to the next team's spymaster phase. */
@@ -186,9 +192,8 @@ export function processGuess(state: RoomState, index: number, playerId: string, 
       if (mode.win.cooperative) {
         loseReason = `${playerName} woke the assassin — the mission is blown.`;
       } else {
-        // The guessing team loses; the strongest opponent wins.
-        const opponents = mode.teams.map((t) => t.id).filter((id) => id !== team);
-        winner = opponents.sort((a, b) => (state.scores[a] ?? 99) - (state.scores[b] ?? 99))[0] ?? null;
+        // The guessing team loses; the opponent closest to finishing wins.
+        winner = pickLosingHandoff(state, team);
         loseReason = `${teamName(state, team)} hit the assassin.`;
       }
     } else {
@@ -219,8 +224,7 @@ export function processGuess(state: RoomState, index: number, playerId: string, 
       winner = other;
     } else if (mode.mechanics.suddenDeath) {
       gameEnded = true;
-      const opponents = mode.teams.map((t) => t.id).filter((id) => id !== team);
-      winner = opponents.sort((a, b) => (state.scores[a] ?? 99) - (state.scores[b] ?? 99))[0] ?? null;
+      winner = pickLosingHandoff(state, team);
       loseReason = `Sudden death — ${teamName(state, team)} guessed wrong.`;
     }
   }

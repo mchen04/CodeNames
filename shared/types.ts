@@ -146,7 +146,6 @@ export interface RoomSettings {
   oneSpymasterPerTeam: boolean;
   bestOf: number; // session series length (1 = single game)
   allowSpectatorChat: boolean;
-  lockTeamsOnStart: boolean;
 }
 
 export const DEFAULT_SETTINGS: RoomSettings = {
@@ -154,7 +153,6 @@ export const DEFAULT_SETTINGS: RoomSettings = {
   oneSpymasterPerTeam: true,
   bestOf: 1,
   allowSpectatorChat: true,
-  lockTeamsOnStart: false,
 };
 
 // ---- The room state --------------------------------------------------------

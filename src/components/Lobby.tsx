@@ -59,7 +59,7 @@ export function Lobby({ view, send, shareUrl }: { view: ClientView; send: Send; 
       <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_320px]">
         {/* teams */}
         <div>
-          <div className={cx("grid gap-3", mode.teams.length >= 3 ? "sm:grid-cols-2" : "sm:grid-cols-2")}>
+          <div className="grid gap-3 sm:grid-cols-2">
             {mode.teams.map((team) => {
               const members = players.filter((p) => p.team === team.id);
               const spymaster = members.find((p) => p.role === "spymaster");
@@ -263,7 +263,7 @@ function SettingsModal({ view, send, onClose }: { view: ClientView; send: Send; 
         <Toggle checked={s.confirmReveal} onChange={(v) => send({ t: "updateSettings", settings: { confirmReveal: v } })} label="Confirm before revealing a tile (misclick protection)" />
         <Toggle checked={s.oneSpymasterPerTeam} onChange={(v) => send({ t: "updateSettings", settings: { oneSpymasterPerTeam: v } })} label="One spymaster per team" />
         <Toggle checked={s.allowSpectatorChat} onChange={(v) => send({ t: "updateSettings", settings: { allowSpectatorChat: v } })} label="Allow spectators to use all-chat" />
-        <Toggle checked={s.lockTeamsOnStart} onChange={(v) => send({ t: "updateSettings", settings: { lockTeamsOnStart: v } })} label="Lock teams & roles once the game starts" />
+        <p className="text-xs" style={{ color: "var(--faint)" }}>Teams &amp; roles lock automatically once the game starts.</p>
         <div className="flex items-center justify-between gap-4">
           <span className="text-sm font-semibold">Series length</span>
           <Segmented

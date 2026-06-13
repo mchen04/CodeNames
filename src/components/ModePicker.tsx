@@ -110,8 +110,10 @@ function CustomTab({ view, send, onClose }: { view: ClientView; send: Send; onCl
 
   const loadCurrent = () => {
     const m = getMode(view.state.modeId) ?? view.state.mode;
-    const { builtin, custom, ...raw } = m as typeof m & { builtin?: boolean; custom?: boolean };
-    void builtin; void custom;
+    // Strip the runtime-only flags so the dumped YAML is clean source.
+    const raw: Record<string, unknown> = { ...m };
+    delete raw.builtin;
+    delete raw.custom;
     setText(yaml.dump(raw, { lineWidth: 100 }));
     setErrors([]); setWarnings([]);
   };
