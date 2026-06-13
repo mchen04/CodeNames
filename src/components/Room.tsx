@@ -56,7 +56,7 @@ function JoinGate({ code, onJoin, onLeave }: { code: string; onJoin: () => void;
 
 function RoomInner({ code, onLeave }: { code: string; onLeave: () => void }) {
   const api = usePartyGame(code, getName() || suggestName(), getAvatar() || "🦊");
-  const { view, status, event, toasts, dismissToast, send } = api;
+  const { view, status, stalled, host, event, toasts, dismissToast, send } = api;
   const lastSeq = useRef(0);
 
   // Play a sound + light haptic for each new game event.
@@ -76,7 +76,7 @@ function RoomInner({ code, onLeave }: { code: string; onLeave: () => void }) {
       <Header code={code} shareUrl={shareUrl} status={status} onLeave={onLeave} />
       <main className="min-h-0 flex-1">
         {!view ? (
-          <Loading status={status} />
+          <Loading status={status} stalled={stalled} host={host} />
         ) : view.state.phase === "lobby" ? (
           <Lobby view={view} send={send} shareUrl={shareUrl} />
         ) : (
@@ -129,7 +129,24 @@ function ConnDot({ status }: { status: ConnStatus }) {
   );
 }
 
-function Loading({ status }: { status: ConnStatus }) {
+function Loading({ status, stalled, host }: { status: ConnStatus; stalled: boolean; host: string }) {
+  if (stalled) {
+    return (
+      <div className="grid h-full place-items-center p-6">
+        <div className="card max-w-md p-6 text-center">
+          <div className="mx-auto mb-3 grid h-12 w-12 place-items-center rounded-2xl text-2xl" style={{ background: "var(--surface-2)", border: "1px solid var(--line)" }}>📡</div>
+          <h2 className="font-display text-lg font-bold">Can't reach the realtime server</h2>
+          <p className="mt-2 text-sm" style={{ color: "var(--muted)" }}>
+            The game backend at <span className="font-mono text-xs">{host}</span> isn't responding. The lobby and gameplay
+            need the PartyKit server running.
+          </p>
+          <p className="mt-2 text-xs" style={{ color: "var(--faint)" }}>
+            Running locally? Start it with <span className="font-mono">npm run dev</span>. Still retrying in the background…
+          </p>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="grid h-full place-items-center">
       <div className="flex flex-col items-center gap-3">

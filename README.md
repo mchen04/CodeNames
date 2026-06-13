@@ -83,26 +83,18 @@ Open the printed URL, click **Create a room**, and share the link (or just open 
 
 ## ☁️ Deploy
 
-**1. Deploy the realtime server (PartyKit):**
+- **Client (Vercel):** ✅ live → **https://codenames-rho-smoky.vercel.app**
+- **Realtime server (PartyKit):** ⛔ currently blocked by a PartyKit *platform* limit (their shared `partykit.dev` zone is at Cloudflare's 10,000-custom-domain cap). The server builds fine and runs perfectly locally; it just can't be published to partykit.dev right now.
 
 ```bash
 npm run gen
-npx partykit deploy        # → https://codenames.<your-user>.partykit.dev
+npx partykit deploy        # → https://codenames.<your-user>.partykit.dev (when capacity frees)
+vercel --prod              # static client → Vercel
 ```
 
-**2. Deploy the client (Vercel):**
+Set `VITE_PARTYKIT_HOST=codenames.<your-user>.partykit.dev` in the Vercel project env so the client talks to your party (the client already falls back to that host).
 
-```bash
-vercel --prod
-```
-
-Set the Vercel project env var so the client talks to your deployed party:
-
-```
-VITE_PARTYKIT_HOST=codenames.<your-user>.partykit.dev
-```
-
-That's it — the client is a static SPA and the realtime lives on PartyKit's edge.
+👉 See **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** for the current deploy status and two paths to get realtime live (retry PartyKit, or self-host on your own Cloudflare via `wrangler`).
 
 ---
 
