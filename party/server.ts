@@ -113,8 +113,9 @@ export default class CipherServer implements Party.Server {
     }
     if (!state.hostId || !this.isConnected(state.hostId)) {
       this.ensureHost();
+    } else {
+      this.syncHostFlags();
     }
-    if (state.hostId === clientId) p.isHost = true;
 
     await this.persist();
     this.sendViewTo(conn, clientId);
@@ -240,9 +241,8 @@ export default class CipherServer implements Party.Server {
       case "makeHost": {
         this.requireHost(player);
         if (state.players[msg.targetId]) {
-          for (const id of Object.keys(state.players)) state.players[id].isHost = false;
           state.hostId = msg.targetId;
-          state.players[msg.targetId].isHost = true;
+          this.syncHostFlags();
         }
         break;
       }
@@ -335,9 +335,14 @@ export default class CipherServer implements Party.Server {
       .filter((p) => p.connected)
       .sort((a, b) => a.lastSeen - b.lastSeen)
       .map((p) => p.id);
-    const next = connectedIds[0] ?? Object.keys(state.players)[0] ?? "";
-    state.hostId = next;
-    for (const id of Object.keys(state.players)) state.players[id].isHost = id === next;
+    state.hostId = connectedIds[0] ?? Object.keys(state.players)[0] ?? "";
+    this.syncHostFlags();
+  }
+
+  /** Keep every player's isHost flag consistent with hostId (single source). */
+  private syncHostFlags() {
+    const state = this.ensureState();
+    for (const id of Object.keys(state.players)) state.players[id].isHost = id === state.hostId;
   }
 
   private isConnected(clientId: string): boolean {

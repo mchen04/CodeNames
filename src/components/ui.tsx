@@ -2,6 +2,7 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Toast } from "../lib/party";
+import { useCallbackRef } from "../lib/useCallbackRef";
 import { cx } from "../lib/util";
 
 // ---- icons (inline, no dependency) ----------------------------------------
@@ -82,12 +83,14 @@ export function CopyButton({ text, label = "Copy", className }: { text: string; 
 // ---- modal -----------------------------------------------------------------
 
 export function Modal({ open, onClose, title, children, wide = false }: { open: boolean; onClose: () => void; title?: ReactNode; children: ReactNode; wide?: boolean }) {
+  // Stable handler so the Escape listener attaches once per open, not per render.
+  const close = useCallbackRef(onClose);
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+  }, [open, close]);
 
   return createPortal(
     <AnimatePresence>

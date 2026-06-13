@@ -7,8 +7,7 @@ import { GameView } from "./GameView";
 import { getName, getAvatar, setName as persistName, setAvatar as persistAvatar, suggestName } from "../lib/identity";
 import { play, primeAudio } from "../lib/sound";
 import { roomPath } from "../lib/util";
-
-const AVATAR_CHOICES = ["🦊", "🐼", "🦁", "🐯", "🐸", "🦉", "🐙", "🦄", "🐝", "🐲", "🦅", "🐬"];
+import { AVATAR_CHOICES } from "../lib/constants";
 
 export function Room({ code, onLeave }: { code: string; onLeave: () => void }) {
   const [joined, setJoined] = useState(() => !!getName());

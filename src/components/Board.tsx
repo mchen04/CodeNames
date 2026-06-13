@@ -43,7 +43,15 @@ export function Board({
     return state.board.findIndex((t) => !t.revealed);
   }, [canInteract, state.board]);
   const [rovingIdx, setRovingIdx] = useState(firstInteractive);
-  useEffect(() => setRovingIdx(firstInteractive), [firstInteractive]);
+  // Keep the keyboard tab stop where the user left it; only move it if their
+  // tile got revealed or interaction ended (don't yank focus on every reveal).
+  useEffect(() => {
+    setRovingIdx((idx) => {
+      if (!canInteract) return -1;
+      if (idx < 0 || state.board[idx]?.revealed) return firstInteractive;
+      return idx;
+    });
+  }, [firstInteractive, canInteract, state.board]);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     const tiles = Array.from(gridRef.current?.querySelectorAll<HTMLButtonElement>("[data-tile]") ?? []);

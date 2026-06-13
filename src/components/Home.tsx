@@ -7,11 +7,10 @@ import { getName, setName as persistName, suggestName, getAvatar, setAvatar as p
 import { makeRoomCode, normalizeRoomCode } from "../lib/util";
 import { MODE_SUMMARIES, TOTAL_WORDS, WORDPACKS } from "../lib/registry";
 import { play, primeAudio } from "../lib/sound";
+import { AVATAR_CHOICES } from "../lib/constants";
 
 const HERO_TILES = ["CIPHER", "AGENT", "MAPLE", "ORBIT", "JESTER", "COMET", "VIKING", "PIXEL", "RIVER"];
 const TILE_TONE = ["red", "blue", "blue", "neutral", "red", "blue", "assassin", "red", "neutral"] as const;
-
-const AVATAR_CHOICES = ["🦊", "🐼", "🦁", "🐯", "🐸", "🦉", "🐙", "🦄", "🐝", "🐲", "🦅", "🐬"];
 
 export function Home({ onJoin }: { onJoin: (code: string) => void }) {
   const [name, setName] = useState(() => getName() || suggestName());
