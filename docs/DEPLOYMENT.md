@@ -54,6 +54,8 @@ npx wrangler deploy                      # → https://codenames.<subdomain>.wor
 
 Then set `VITE_PARTYKIT_HOST` to the `workers.dev` host and redeploy the client as in Path A.
 
+> Full research on self-hosting (partyserver vs PartyKit cloud-prem, Cloudflare's free Durable Objects tier, and the exact port for our server) is in **[docs/self-hosting.md](self-hosting.md)**. TL;DR: `partyserver` → free `*.workers.dev`, no domain, no credit card.
+
 ## Local development (fully working)
 
 ```bash

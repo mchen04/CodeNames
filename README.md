@@ -149,6 +149,7 @@ docs/                 research, audits, architecture, deployment, criticality lo
 |---|---|
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | server/client split, hidden‑info model, data flow |
 | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) | live status + the PartyKit blocker + two ways to get realtime live |
+| [docs/self-hosting.md](docs/self-hosting.md) | research: host our own realtime backend free on Cloudflare (partyserver / cloud-prem) |
 | [docs/research.md](docs/research.md) | competitive survey → "how we win" product direction |
 | [docs/wordbank-audit.md](docs/wordbank-audit.md) | per‑pack independent safety + quality audit log |
 | [docs/gamemodes-judging.md](docs/gamemodes-judging.md) | fun / balance / clarity scores for all 20 modes |
