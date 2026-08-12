@@ -6,7 +6,7 @@
 |---|---|---|
 | **Client (Vercel)** | ✅ Live | https://codenames-rho-smoky.vercel.app |
 | **Realtime server (PartyKit)** | ⛔ Blocked by PartyKit's platform (see below) | — |
-| **GitHub** | ✅ Pushed | https://github.com/mchen04/CodeNames |
+| **GitHub** | ✅ Pushed | https://github.com/mchen04/codenames |
 
 The static client is deployed and fully renders (home, mode picker, wordbank counts, custom-YAML editor, how-to-play, themes). **Live multiplayer is not yet playable** because the realtime backend could not be deployed — see below. Until a backend is reachable, opening a room shows a "Can't reach the realtime server" message. The whole app runs and plays perfectly **locally** (`npm run dev`), which is how it was verified (headless multiplayer sims + agent-browser across viewports).
 
